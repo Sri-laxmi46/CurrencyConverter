@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enhanced Currency Converter</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .converter {
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    .converter:hover {
+      transform: translateY(-5px);
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: 0.3s;
+    }
+    select:focus, input[type="number"]:focus {
+      border-color: #6a11cb;
+    }
+    input[type="submit"] {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      transition: 0.3s;
+    }
+    input[type="submit"]:hover {
+      background: linear-gradient(135deg, #2575fc, #6a11cb);
+    }
+    #result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #333;
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="converter">
+    <h2>💱 Currency Converter</h2>
+    <form name="conversionform">
+      <label for="fromcurrency">From:</label>
+      <select name="fromcurrency">
+        <option value="USD">US Dollar (USD)</option>
+        <option value="INR">Indian Rupee (INR)</option>
+        <option value="EUR">Euro (EUR)</option>
+        <option value="GBP">British Pound (GBP)</option>
+        <option value="JPY">Japanese Yen (JPY)</option>
+        <option value="AUD">Australian Dollar (AUD)</option>
+        <option value="CAD">Canadian Dollar (CAD)</option>
+        <option value="CHF">Swiss Franc (CHF)</option>
+        <option value="CNY">Chinese Yuan (CNY)</option>
+        <option value="SGD">Singapore Dollar (SGD)</option>
+        <option value="NZD">New Zealand Dollar (NZD)</option>
+        <option value="AED">UAE Dirham (AED)</option>
+        <option value="SAR">Saudi Riyal (SAR)</option>
+        <option value="ZAR">South African Rand (ZAR)</option>
+        <option value="KRW">South Korean Won (KRW)</option>
+        <option value="THB">Thai Baht (THB)</option>
+      </select>
+
+      <label for="tocurrency">To:</label>
+      <select name="tocurrency">
+        <option value="USD">US Dollar (USD)</option>
+        <option value="INR">Indian Rupee (INR)</option>
+        <option value="EUR">Euro (EUR)</option>
+        <option value="GBP">British Pound (GBP)</option>
+        <option value="JPY">Japanese Yen (JPY)</option>
+        <option value="AUD">Australian Dollar (AUD)</option>
+        <option value="CAD">Canadian Dollar (CAD)</option>
+        <option value="CHF">Swiss Franc (CHF)</option>
+        <option value="CNY">Chinese Yuan (CNY)</option>
+        <option value="SGD">Singapore Dollar (SGD)</option>
+        <option value="NZD">New Zealand Dollar (NZD)</option>
+        <option value="AED">UAE Dirham (AED)</option>
+        <option value="SAR">Saudi Riyal (SAR)</option>
+        <option value="ZAR">South African Rand (ZAR)</option>
+        <option value="KRW">South Korean Won (KRW)</option>
+        <option value="THB">Thai Baht (THB)</option>
+      </select>
+
+      <label for="amount">Amount:</label>
+      <input type="number" name="amount" id="amount" placeholder="Enter amount" required>
+
+      <input type="submit" value="Convert" onclick="convert(event)">
+      <h3 id="result"></h3>
+    </form>
+  </div>
+
+  <script>
+    function convert(event) {
+      event.preventDefault();
+      const amount = +document.conversionform.amount.value;
+      const from = document.conversionform.fromcurrency.value;
+      const to = document.conversionform.tocurrency.value;
+
+      fetch(`https://api.exchangerate-api.com/v4/latest/${from}`)
+        .then(resp => resp.json())
+        .then(data => {
+          const rate = data.rates[to];
+          const convertedAmount = (amount * rate).toFixed(2);
+          const header = document.getElementById("result");
+          header.innerHTML = `💰 Converted Amount: <br> <strong>${convertedAmount} ${to}</strong>`;
+        })
+        .catch(() => {
+          document.getElementById("result").innerHTML = "⚠️ Error fetching exchange rate.";
+        });
+    }
+  </script>
+</body>
+</html>
